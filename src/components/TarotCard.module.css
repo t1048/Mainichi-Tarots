@@ -1,8 +1,29 @@
 .card {
   display: inline-block;
   perspective: 1000px;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
-  transition: transform var(--dur-base) var(--ease-out);
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+  transition: transform var(--dur-base) var(--ease-out),
+    filter var(--dur-base) var(--ease-out);
+}
+
+.cardBtn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  display: inline-block;
+  border-radius: 11px;
+}
+
+.cardBtn:hover .card {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 12px rgba(212, 175, 55, 0.25));
+}
+
+.cardBtn:focus-visible {
+  outline: 2px solid var(--color-gold-soft);
+  outline-offset: 4px;
 }
 
 .inner {
@@ -42,6 +63,27 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: var(--color-bg-2);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.42);
+}
+
+.front::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 240, 195, 0.34) 48%,
+    rgba(232, 199, 102, 0.14) 54%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+  pointer-events: none;
+  transition: transform 0.75s var(--ease-out);
+}
+
+.card.revealed:hover .front::after {
+  transform: translateX(110%);
 }
 
 .back {
@@ -53,4 +95,21 @@
   width: 100%;
   height: 100%;
   display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .inner,
+  .orient,
+  .front::after {
+    transition: none;
+  }
+
+  .cardBtn:hover .card {
+    transform: none;
+  }
+
+  .front::after {
+    display: none;
+  }
 }

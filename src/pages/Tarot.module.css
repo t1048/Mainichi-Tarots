@@ -171,11 +171,38 @@
   flex: 1;
 }
 
+.galleryTitleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .galleryItem strong {
   display: block;
   font-size: 0.95rem;
   color: var(--color-gold-soft);
   font-family: var(--font-serif);
+}
+
+.galleryZoomBtn {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.galleryZoomBtn:hover {
+  color: var(--color-gold-soft);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
 }
 
 .galleryItem small {

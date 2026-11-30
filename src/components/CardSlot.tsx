@@ -18,7 +18,13 @@ export function CardSlot({ card, orientation, revealed, delayMs = 0, positionLab
       style={{ animationDelay: `${delayMs}ms` }}
     >
       {positionLabel && <span class={styles.position}>{positionLabel}</span>}
-      <TarotCardView card={card} orientation={orientation} revealed={revealed} size="md" />
+      <TarotCardView
+        card={card}
+        orientation={orientation}
+        revealed={revealed}
+        size="md"
+        inspectable={revealed}
+      />
       {revealed && (
         <div class={styles.meta}>
           <strong>{card.nameJp}</strong>

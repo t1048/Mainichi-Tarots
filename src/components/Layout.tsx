@@ -193,6 +193,32 @@ export function Layout({ children }: { children: ComponentChildren }) {
           © {new Date().getFullYear()} Mainichi Tarots · 画像アセットを含まない、ブラウザで動く占い SPA
           <span class={styles.path}>({hash})</span>
         </small>
+        <div class={styles.footerSub}>
+          <a
+            class={styles.kofiLink}
+            href="https://ko-fi.com/t1048"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              class={styles.kofiIcon}
+              viewBox="0 0 16 16"
+              width="13"
+              height="13"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2.5 5.5h8.5v4.2a3.3 3.3 0 0 1-3.3 3.3H5.8a3.3 3.3 0 0 1-3.3-3.3V5.5Z" />
+              <path d="M11 6.5h1.4a1.6 1.6 0 0 1 0 3.2H11" />
+              <path d="M5 3.2c0-.7.6-1.2.6-1.9M8 3.2c0-.7.6-1.2.6-1.9" />
+            </svg>
+            <span>開発を応援する (Ko-fi)</span>
+          </a>
+        </div>
       </footer>
     </div>
   );

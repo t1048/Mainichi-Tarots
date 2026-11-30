@@ -5,6 +5,7 @@ import { CopyResultButton } from '../components/CopyResultButton';
 import { ResultPanel } from '../components/ResultPanel';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { TarotCard } from '../components/TarotCard';
+import { TarotLightbox } from '../components/TarotLightbox';
 import { TarotShuffleStage } from '../components/TarotShuffleStage';
 import {
   ALL_CARDS,
@@ -70,6 +71,7 @@ function tarotDrawIntentFromHash(): boolean {
 
 function TarotGalleryItem({ card }: { card: TarotCardType }) {
   const [orientation, setOrientation] = useState<Orientation>('upright');
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const tone = orientation === 'upright' ? card.upright : card.reversed;
   const toggleOrientation = () => {
     setOrientation((o) => (o === 'upright' ? 'reversed' : 'upright'));
@@ -86,7 +88,17 @@ function TarotGalleryItem({ card }: { card: TarotCardType }) {
         <TarotCard card={card} orientation={orientation} size="sm" />
       </button>
       <div class={styles.galleryBody}>
-        <strong>{card.nameJp}</strong>
+        <div class={styles.galleryTitleRow}>
+          <strong>{card.nameJp}</strong>
+          <button
+            type="button"
+            class={styles.galleryZoomBtn}
+            onClick={() => setLightboxOpen(true)}
+            aria-label={`${card.nameJp}を拡大表示`}
+          >
+            拡大
+          </button>
+        </div>
         {card.nameEn && <small class={styles.muted}>{card.nameEn}</small>}
         <span class={styles.orient}>
           {orientationLabel(orientation)}
@@ -99,6 +111,13 @@ function TarotGalleryItem({ card }: { card: TarotCardType }) {
         </div>
         <p class={styles.summary}>{tone.summary}</p>
       </div>
+      {lightboxOpen && (
+        <TarotLightbox
+          card={card}
+          orientation={orientation}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
     </li>
   );
 }
