@@ -94,6 +94,6 @@ GitHub のリポジトリ設定で、Pages の公開元を **GitHub Actions** �
 
 ### ☕ サポート
 
-このゲームが気に入っていただけたら、ぜひサポートをお願いします。いただいたご支援は、制作者の糧となり活力になります。
+このアプリが気に入っていただけたら、ぜひサポートをお願いします。いただいたご支援は、制作者の糧となり活力になります。
 
 [![Support on Ko-fi](https://img.shields.io/badge/Support%20on%20Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/t1048)
