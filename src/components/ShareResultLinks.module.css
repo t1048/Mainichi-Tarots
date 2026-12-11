@@ -1,0 +1,25 @@
+.share {
+  text-decoration: none;
+}
+
+.kofi {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--color-text-faint);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.kofi:hover {
+  color: var(--color-gold-soft);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kofi {
+    transition: none;
+  }
+}

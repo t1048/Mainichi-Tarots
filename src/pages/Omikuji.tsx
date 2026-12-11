@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from 'preact/hooks';
 import { Button } from '../components/Button';
 import { CopyResultButton } from '../components/CopyResultButton';
+import { ShareResultLinks } from '../components/ShareResultLinks';
 import { ResultPanel } from '../components/ResultPanel';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import {
@@ -160,7 +161,12 @@ export function Omikuji() {
             ? dailyLoaded ? 'もう一度桶を振る（確認あり）' : '桶を振る'
             : phase === 'shaking' ? '振っています…' : 'おみくじが出てきます…'}
         </Button>
-        {result && phase === 'done' && <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />}
+        {result && phase === 'done' && (
+          <>
+            <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />
+            <ShareResultLinks label="おみくじ" path="/omikuji" />
+          </>
+        )}
       </div>
 
       {result && phase === 'done' && (

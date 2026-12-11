@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, useMemo } from 'preact/hooks';
 import { Button } from '../components/Button';
 import { CardSlot } from '../components/CardSlot';
 import { CopyResultButton } from '../components/CopyResultButton';
+import { ShareResultLinks } from '../components/ShareResultLinks';
 import { ResultPanel } from '../components/ResultPanel';
 import { TarotShuffleStage } from '../components/TarotShuffleStage';
 import {
@@ -322,6 +323,7 @@ export function LoveTarot() {
               text={readingText}
               label="結果をコピー（AI 解説用）"
             />
+            <ShareResultLinks label="タロット相性占い" path="/love/tarot" />
             <Button variant="ghost" onClick={() => { setPhase('idle'); setDrawn([]); }}>
               結果を閉じる
             </Button>

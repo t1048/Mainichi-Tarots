@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Button } from './Button';
 import { CopyResultButton } from './CopyResultButton';
+import { ShareResultLinks } from './ShareResultLinks';
 import { CardSlot } from './CardSlot';
 import { ResultPanel } from './ResultPanel';
 import { TarotShuffleStage } from './TarotShuffleStage';
@@ -164,6 +165,7 @@ export function DailyTarotDashboard() {
         {phase === 'done' && (
           <>
             <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />
+            <ShareResultLinks label="今日のワンオラクル" />
             <a class={styles.detailLink} href="#/tarot">
               タロットページで詳しく見る
             </a>

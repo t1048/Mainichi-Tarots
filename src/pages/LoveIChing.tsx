@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from 'preact/hooks';
 import { Button } from '../components/Button';
 import { CopyResultButton } from '../components/CopyResultButton';
+import { ShareResultLinks } from '../components/ShareResultLinks';
 import { ResultPanel } from '../components/ResultPanel';
 import {
   buildHexagramFrom,
@@ -274,7 +275,12 @@ export function LoveIChing() {
           {phase === 'throwing-partner' && '投げています…'}
           {phase === 'done' && 'もう一度'}
         </Button>
-        {isComplete && <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />}
+        {isComplete && (
+          <>
+            <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />
+            <ShareResultLinks label="二人の周易" path="/love/iching" />
+          </>
+        )}
       </div>
 
       {isComplete && yourBuilt && partnerBuilt && aCombined && bCombined && (

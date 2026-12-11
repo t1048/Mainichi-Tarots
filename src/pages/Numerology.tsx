@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
 import { Button } from '../components/Button';
 import { CopyResultButton } from '../components/CopyResultButton';
+import { ShareResultLinks } from '../components/ShareResultLinks';
 import { ResultPanel } from '../components/ResultPanel';
 import {
   BIRTHDATE_STORAGE_KEY,
@@ -332,6 +333,7 @@ export function Numerology() {
 
           <div class={styles.actionRow}>
             <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />
+            <ShareResultLinks label="数秘術" path="/numerology" />
             <Button variant="ghost" onClick={handleRecalculate}>
               生年月日を変えて再計算
             </Button>

@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from 'preact/hooks';
 import { Button } from '../components/Button';
 import { CopyResultButton } from '../components/CopyResultButton';
+import { ShareResultLinks } from '../components/ShareResultLinks';
 import { ResultPanel } from '../components/ResultPanel';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { RuneStone } from '../components/RuneStone';
@@ -165,7 +166,12 @@ export function Rune() {
             ? dailyLoaded ? 'もう一度 3 つの石を引く（確認あり）' : '3 つの石を引く'
             : phase === 'drawing' ? '石を引いています…' : '石をめくっています…'}
         </Button>
-        {phase === 'done' && results.length === 3 && <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />}
+        {phase === 'done' && results.length === 3 && (
+          <>
+            <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />
+            <ShareResultLinks label="ルーン占い" path="/rune" />
+          </>
+        )}
       </div>
 
       <div class={styles.stones} aria-live="polite">

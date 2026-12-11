@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from 'preact/hooks';
 import { Button } from '../components/Button';
 import { CopyResultButton } from '../components/CopyResultButton';
+import { ShareResultLinks } from '../components/ShareResultLinks';
 import { ResultPanel } from '../components/ResultPanel';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import {
@@ -181,7 +182,12 @@ export function IChing() {
             ? dailyLoaded ? 'もう一度 6 回投げる（確認あり）' : 'コインを 6 回投げる'
             : '投げています…'}
         </Button>
-        {result && phase === 'done' && <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />}
+        {result && phase === 'done' && (
+          <>
+            <CopyResultButton text={readingText} label="結果をコピー（AI 解説用）" />
+            <ShareResultLinks label="周易占い" path="/iching" />
+          </>
+        )}
       </div>
 
       {result && phase === 'done' && (
